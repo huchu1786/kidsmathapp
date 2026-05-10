@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Fun Zone - Play, Learn & Create!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #ff6b9d;
+    --purple: #c44dff;
+    --blue: #4dc9f6;
+    --green: #57d163;
+    --yellow: #ffd93d;
+    --orange: #ff9f43;
+    --red: #ff6b6b;
+    --bg: #0f0c29;
+    --bg2: #302b63;
+    --card: rgba(255,255,255,0.07);
+    --card-border: rgba(255,255,255,0.1);
+    --text: #fff;
+    --muted: #9b9bc0;
+    --glow-pink: 0 0 20px rgba(255,107,157,0.3);
+    --glow-purple: 0 0 20px rgba(196,77,255,0.3);
+    --glow-blue: 0 0 20px rgba(77,201,246,0.3);
+    --glow-green: 0 0 20px rgba(87,209,99,0.3);
+    --glow-yellow: 0 0 20px rgba(255,217,61,0.3);
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, var(--bg), var(--bg2), #24243e);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' style='font-size:20px'><text y='22'>🌟</text></svg>") 14 14, auto;
+  }
+
+  /* ===== FLOATING SHAPES BG ===== */
+  .bg-shapes {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .shape {
+    position: absolute; border-radius: 50%; opacity: 0.06;
+    filter: blur(1px);
+    animation: floatShape var(--dur) ease-in-out infinite alternate;
+  }
+  .shape:nth-child(even) { border-radius: 30% 70% 70% 30%/30% 30% 70% 70%; }
+  @keyframes floatShape {
+    0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(15deg); }
+  }
+
+  /* ===== FLOATING EMOJOS ===== */
+  .float-emoji {
+    position: fixed; pointer-events: none; z-index: 0;
+    font-size: 1.8rem; opacity: 0.15;
+    animation: emojiFloat var(--dur) ease-in-out infinite;
+  }
+  @keyframes emojiFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(20deg); }
+  }
+
+  /* ===== CLICK PARTICLES ===== */
+  .click-particle {
+    position: fixed; pointer-events: none; z-index: 300;
+    width: 8px; height: 8px; border-radius: 50%;
+    animation: particleBurst 0.6s ease-out forwards;
+  }
+  @keyframes particleBurst {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--px), var(--py)) scale(0); opacity: 0; }
+  }
+
+  /* ===== SOUND TOGGLE ===== */
+  .sound-toggle {
+    position: fixed; top: 15px; right: 15px; z-index: 50;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--card); border: 1px solid var(--card-border);
+    backdrop-filter: blur(10px);
+    color: #fff; font-size: 1.3rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .sound-toggle:hover { background: rgba(255,255,255,0.15); transform: scale(1.1); }
+
+  /* ===== HEADER ===== */
+  header {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 30px 20px 8px;
+  }
+  .mascot-row {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    animation: mascotBounce 2s ease-in-out infinite;
+  }
+  @keyframes mascotBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3.4rem;
+    background: linear-gradient(135deg, var(--yellow), var(--orange), var(--pink), var(--purple), var(--blue), var(--green));
+    background-size: 500% 500%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 6s ease infinite;
+    letter-spacing: 1px;
+  }
+  header p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 700;
+  }
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ===== NAV TABS ===== */
+  .tabs {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+    padding: 12px 20px 20px;
+  }
+  .tab-btn {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.92rem;
+    padding: 10px 22px;
+    border: 2px solid transparent;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #fff;
+    background: var(--card);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  .tab-btn::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.08));
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .tab-btn:hover::after { opacity: 1; }
+  .tab-btn:hover { transform: translateY(-3px); background: rgba(255,255,255,0.12); }
+  .tab-btn.active { transform: translateY(-3px); box-shadow: 0 6px 30px rgba(0,0,0,0.3); }
+  .tab-btn.active[data-tab="games"] { border-color: var(--pink); background: rgba(255,107,157,0.18); box-shadow: var(--glow-pink); }
+  .tab-btn.active[data-tab="draw"] { border-color: var(--purple); background: rgba(196,77,255,0.18); box-shadow: var(--glow-purple); }
+  .tab-btn.active[data-tab="quiz"] { border-color: var(--blue); background: rgba(77,201,246,0.18); box-shadow: var(--glow-blue); }
+  .tab-btn.active[data-tab="jokes"] { border-color: var(--yellow); background: rgba(255,217,61,0.18); box-shadow: var(--glow-yellow); }
+  .tab-btn.active[data-tab="puzzle"] { border-color: var(--green); background: rgba(87,209,99,0.18); box-shadow: var(--glow-green); }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    display: none; position: relative; z-index: 1;
+    max-width: 920px; margin: 0 auto; padding: 0 20px 30px;
+    animation: slideUp 0.5s cubic-bezier(.22,1,.36,1);
+  }
+  .section.active { display: block; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(30px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.9rem; text-align: center; margin-bottom: 22px;
+  }
+
+  /* ===== CARD WITH GLOW ===== */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: -1px;
+    border-radius: 25px; padding: 1px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent, rgba(255,255,255,0.05));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ===== GAME PICKER ===== */
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .game-pick {
+    background: var(--card);
+    border: 2px solid var(--card-border);
+    border-radius: 22px;
+    padding: 28px 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(.22,1,.36,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .game-pick::before {
+    content: ''; position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .game-pick:hover::before { opacity: 1; }
+  .game-pick:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+  }
+  .game-pick:nth-child(1):hover { border-color: var(--pink); box-shadow: var(--glow-pink); }
+  .game-pick:nth-child(2):hover { border-color: var(--purple); box-shadow: var(--glow-purple); }
+  .game-pick:nth-child(3):hover { border-color: var(--blue); box-shadow: var(--glow-blue); }
+  .game-pick:nth-child(4):hover { border-color: var(--green); box-shadow: var(--glow-green); }
+  .game-pick:nth-child(5):hover { border-color: var(--yellow); box-shadow: var(--glow-yellow); }
+  .game-pick:nth-child(6):hover { border-color: var(--orange); box-shadow: 0 0 20px rgba(255,159,67,0.3); }
+  .game-pick:nth-child(7):hover { border-color: var(--red); box-shadow: 0 0 20px rgba(255,107,107,0.3); }
+  .game-pick .gp-icon {
+    font-size: 3rem; margin-bottom: 10px; display: block;
+    transition: transform 0.4s;
+  }
+  .game-pick:hover .gp-icon { transform: scale(1.15) rotate(-5deg); }
+  .game-pick h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem; margin-bottom: 5px;
+  }
+  .game-pick p { color: var(--muted); font-size: 0.85rem; }
+
+  /* ===== BUTTONS ===== */
+  .back-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff; padding: 9px 22px; border-radius: 25px;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.9rem; margin-bottom: 18px;
+    transition: all 0.3s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.16); transform: translateX(-3px); }
+
+  .tool-btn {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+    color: #fff; padding: 9px 20px; border-radius: 25px; cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .tool-btn::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at var(--rx,50%) var(--ry,50%), rgba(255,255,255,0.15), transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .tool-btn:hover::after { opacity: 1; }
+  .tool-btn:hover, .tool-btn.active { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.2); }
+
+  .fun-btn {
+    border: none; color: #1a1a2e;
+    padding: 13px 30px; border-radius: 30px;
+    font-family: 'Fredoka One', cursive; font-size: 1.05rem;
+    cursor: pointer; transition: all 0.3s; margin: 6px;
+    position: relative; overflow: hidden;
+  }
+  .fun-btn::after {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    width: 0; height: 0; border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%,-50%);
+    transition: width 0.4s, height 0.4s;
+  }
+  .fun-btn:active::after { width: 200px; height: 200px; }
+  .fun-btn:hover { transform: scale(1.06); }
+  .fun-btn.joke-btn { background: linear-gradient(135deg, var(--yellow), var(--orange)); }
+  .fun-btn.fact-btn { background: linear-gradient(135deg, var(--green), var(--blue)); color: #fff; }
+  .fun-btn.pink-btn { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
+
+  /* ===== TIC TAC TOE ===== */
+  .ttt-board {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; max-width: 300px; margin: 15px auto;
+  }
+  .ttt-cell {
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.8rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ttt-cell:hover { background: rgba(255,255,255,0.08); transform: scale(1.04); }
+  .ttt-cell.x { color: var(--pink); text-shadow: 0 0 25px rgba(255,107,157,0.5); animation: cellPop 0.3s ease; }
+  .ttt-cell.o { color: var(--blue); text-shadow: 0 0 25px rgba(77,201,246,0.5); animation: cellPop 0.3s ease; }
+  .ttt-cell.win { background: rgba(255,217,61,0.15); border-color: var(--yellow); box-shadow: var(--glow-yellow); animation: winPop 0.5s ease; }
+  @keyframes cellPop { 50% { transform: scale(1.15); } }
+  @keyframes winPop { 50% { transform: scale(1.1); } }
+  .ttt-status {
+    text-align: center; font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem; margin: 12px 0; min-height: 40px;
+    transition: color 0.3s;
+  }
+
+  /* ===== MEMORY MATCH ===== */
+  .memory-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; max-width: 420px; margin: 15px auto;
+  }
+  .mem-card {
+    aspect-ratio: 1; border-radius: 14px;
+    cursor: pointer; transition: transform 0.35s;
+    transform-style: preserve-3d; position: relative;
+  }
+  .mem-card:hover { transform: scale(1.06); }
+  .mem-card .face {
+    position: absolute; inset: 0; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    backface-visibility: hidden; transition: transform 0.45s;
+  }
+  .mem-card .front-face {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    font-size: 1.6rem; box-shadow: 0 4px 15px rgba(196,77,255,0.2);
+  }
+  .mem-card .back-face {
+    background: var(--card); border: 2px solid var(--card-border);
+    font-size: 2.2rem; transform: rotateY(180deg);
+  }
+  .mem-card.flipped .front-face { transform: rotateY(180deg); }
+  .mem-card.flipped .back-face { transform: rotateY(0deg); }
+  .mem-card.matched { opacity: 0.5; pointer-events: none; transform: scale(0.95); }
+  .mem-stats {
+    display: flex; justify-content: center; gap: 30px; margin: 12px 0;
+    font-family: 'Fredoka One', cursive;
+  }
+
+  /* ===== SNAKE ===== */
+  .snake-wrapper { display: flex; flex-direction: column; align-items: center; }
+  #snakeCanvas {
+    background: #111; border-radius: 16px;
+    border: 2px solid var(--card-border);
+    max-width: 100%; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+  .snake-controls { display: grid; grid-template-columns: repeat(3,55px); gap: 6px; margin-top: 12px; justify-content: center; }
+  .snake-ctrl-btn {
+    width: 55px; height: 55px; border-radius: 14px;
+    background: var(--card); border: 1px solid var(--card-border);
+    color: #fff; font-size: 1.3rem; cursor: pointer;
+    transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+  }
+  .snake-ctrl-btn:active { background: rgba(255,255,255,0.2); transform: scale(0.9); }
+  .snake-info {
+    display: flex; gap: 30px; justify-content: center;
+    font-family: 'Fredoka One', cursive; font-size: 1.1rem; margin: 12px 0;
+  }
+
+  /* ===== WHACK A MOLE ===== */
+  .whack-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; max-width: 330px; margin: 15px auto;
+  }
+  .mole-hole {
+    aspect-ratio: 1; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(255,255,255,0.08);
+    cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem; position: relative; overflow: hidden;
+  }
+  .mole-hole:hover { background: rgba(255,255,255,0.08); }
+  .mole-hole.mole-up {
+    background: rgba(255,217,61,0.1);
+    border-color: var(--yellow);
+    box-shadow: var(--glow-yellow);
+    animation: moleAppear 0.2s ease;
+  }
+  .mole-hole.whacked {
+    background: rgba(87,209,99,0.15);
+    animation: whackAnim 0.3s ease;
+  }
+  @keyframes moleAppear { from { transform: scale(0.8); } to { transform: scale(1); } }
+  @keyframes whackAnim { 50% { transform: scale(0.85); } }
+  .whack-info {
+    display: flex; gap: 25px; justify-content: center;
+    font-family: 'Fredoka One', cursive; font-size: 1.1rem; margin: 12px 0;
+  }
+
+  /* ===== MATH CHALLENGE ===== */
+  .math-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem; text-align: center;
+    margin: 20px 0; letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .math-input-wrap { display: flex; justify-content: center; gap: 8px; margin: 15px 0; }
+  .math-input {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 14px; padding: 12px 20px;
+    color: #fff; font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem; text-align: center; width: 140px; outline: none;
+  }
+  .math-input:focus { border-color: var(--orange); box-shadow: 0 0 15px rgba(255,159,67,0.2); }
+  .math-result {
+    text-align: center; font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem; min-height: 35px; margin: 8px 0;
+  }
+  .math-timer {
+    height: 8px; background: rgba(255,255,255,0.08);
+    border-radius: 4px; margin: 15px 0; overflow: hidden;
+  }
+  .math-timer-bar {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--green), var(--yellow), var(--red));
+    transition: width 0.1s linear;
+  }
+
+  /* ===== COLOR GUESS ===== */
+  .color-box {
+    width: 120px; height: 120px; border-radius: 24px;
+    margin: 15px auto; box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    transition: background 0.4s;
+  }
+  .color-options {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; max-width: 360px; margin: 0 auto;
+  }
+  .color-opt {
+    padding: 12px; border-radius: 16px;
+    border: 2px solid rgba(255,255,255,0.1);
+    background: var(--card); cursor: pointer;
+    font-family: 'Nunito', sans-serif; font-weight: 700;
+    font-size: 0.95rem; color: #fff; text-align: center;
+    transition: all 0.3s;
+  }
+  .color-opt:hover { border-color: var(--blue); transform: scale(1.03); }
+  .color-opt.correct { border-color: var(--green); background: rgba(87,209,99,0.15); }
+  .color-opt.wrong { border-color: var(--red); background: rgba(255,107,107,0.15); }
+
+  /* ===== REACTION TIME ===== */
+  .reaction-box {
+    width: 100%; max-width: 400px; margin: 15px auto;
+    height: 250px; border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.3s;
+    font-family: 'Fredoka One', cursive; font-size: 1.3rem;
+    text-align: center; padding: 20px;
+    user-select: none;
+  }
+  .reaction-wait { background: linear-gradient(135deg, var(--red), #cc3333); }
+  .reaction-ready { background: linear-gradient(135deg, var(--green), #33aa55); }
+  .reaction-idle { background: var(--card); border: 2px solid var(--card-border); }
+  .reaction-result {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* ===== DRAWING ===== */
+  .draw-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    margin-bottom: 15px; justify-content: center;
+  }
+  .color-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 3px solid transparent; cursor: pointer;
+    transition: all 0.25s;
+  }
+  .color-dot:hover, .color-dot.active { transform: scale(1.3); border-color: #fff; box-shadow: 0 0 12px rgba(255,255,255,0.3); }
+  .size-slider { width: 100px; accent-color: var(--purple); }
+  #drawCanvas {
+    display: block; margin: 0 auto;
+    background: #fff; border-radius: 18px;
+    cursor: crosshair; max-width: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz-cats {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px;
+  }
+  .qcat-btn {
+    padding: 12px 24px; border-radius: 30px; border: none;
+    font-family: 'Fredoka One', cursive; font-size: 1rem;
+    color: #fff; cursor: pointer; transition: all 0.3s;
+  }
+  .qcat-btn:hover { transform: scale(1.08); }
+  .quiz-question {
+    font-family: 'Fredoka One', cursive; font-size: 1.4rem;
+    text-align: center; margin: 20px 0; line-height: 1.4;
+  }
+  .quiz-options {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; max-width: 520px; margin: 0 auto;
+  }
+  .q-option {
+    background: rgba(255,255,255,0.04);
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 16px;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    font-size: 1rem; font-weight: 700; color: #fff;
+    transition: all 0.3s; text-align: center;
+  }
+  .q-option:hover { border-color: var(--blue); background: rgba(77,201,246,0.08); transform: translateY(-2px); }
+  .q-option.correct { border-color: var(--green); background: rgba(87,209,99,0.15); box-shadow: var(--glow-green); }
+  .q-option.wrong { border-color: var(--red); background: rgba(255,107,107,0.15); box-shadow: 0 0 20px rgba(255,107,107,0.2); }
+  .q-score { text-align: center; font-family: 'Fredoka One', cursive; font-size: 1.15rem; margin: 10px 0; }
+  .q-progress { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; margin: 12px 0; overflow: hidden; }
+  .q-progress-bar {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+    transition: width 0.4s;
+  }
+
+  /* ===== JOKES & FACTS ===== */
+  .joke-box { text-align: center; padding: 20px 0; }
+  .joke-q { font-size: 1.25rem; line-height: 1.6; margin: 15px 0; min-height: 50px; }
+  .joke-a {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.35rem; color: var(--yellow);
+    min-height: 40px; margin: 10px 0;
+    text-shadow: 0 0 20px rgba(255,217,61,0.3);
+  }
+  .fact-box {
+    background: linear-gradient(135deg, rgba(77,201,246,0.08), rgba(196,77,255,0.08));
+    border: 1px solid rgba(77,201,246,0.2);
+    border-radius: 18px; padding: 22px; margin: 15px 0;
+    font-size: 1.05rem; line-height: 1.6;
+  }
+  .fact-label { font-family: 'Fredoka One', cursive; color: var(--blue); margin-bottom: 8px; }
+
+  /* ===== WORD SCRAMBLE ===== */
+  .scramble-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.5rem; text-align: center;
+    letter-spacing: 8px; margin: 15px 0;
+    color: var(--purple); text-shadow: 0 0 20px rgba(196,77,255,0.3);
+  }
+  .scramble-hint { text-align: center; color: var(--muted); margin: 8px 0; font-size: 1rem; }
+  .scramble-input-wrap { display: flex; justify-content: center; gap: 8px; margin: 15px 0; }
+  .scramble-input {
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 14px; padding: 12px 20px;
+    color: #fff; font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem; text-align: center; width: 220px; outline: none;
+    text-transform: uppercase;
+  }
+  .scramble-input:focus { border-color: var(--purple); box-shadow: var(--glow-purple); }
+  .scramble-result {
+    text-align: center; font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem; min-height: 35px; margin: 8px 0;
+  }
+  .scramble-score {
+    text-align: center; font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem; margin: 8px 0;
+  }
+
+  /* ===== RESULT OVERLAY ===== */
+  .overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 100; align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .overlay.show { display: flex; }
+  .overlay-box {
+    background: linear-gradient(135deg, #1a1a3e, #2a2a5e);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 28px; padding: 40px; text-align: center;
+    max-width: 400px; animation: popBounce 0.5s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  @keyframes popBounce {
+    0% { transform: scale(0.2); opacity: 0; }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .overlay-box h2 { font-family: 'Fredoka One', cursive; font-size: 2rem; margin-bottom: 10px; }
+  .overlay-box p { font-size: 1.1rem; color: var(--muted); margin-bottom: 20px; }
+  .overlay-box button {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    border: none; color: #fff; padding: 13px 32px;
+    border-radius: 30px; font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem; cursor: pointer; transition: transform 0.3s;
+  }
+  .overlay-box button:hover { transform: scale(1.08); }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed; pointer-events: none; z-index: 200;
+    animation: confettiFall var(--dur) linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(1080deg) scale(0.3); opacity: 0; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    header h1 { font-size: 2.2rem; }
+    .mascot-row { font-size: 1.8rem; }
+    .tab-btn { font-size: 0.82rem; padding: 8px 15px; }
+    .ttt-cell { font-size: 2rem; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .memory-grid { gap: 7px; }
+    .game-grid { grid-template-columns: repeat(2, 1fr); }
+    .snake-ctrl-btn { width: 50px; height: 50px; }
+    .math-display { font-size: 2.2rem; }
+    .whack-grid { gap: 8px; }
+    .color-box { width: 90px; height: 90px; }
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    position: relative; z-index: 1;
+    text-align: center; padding: 30px 20px;
+    color: var(--muted); font-size: 0.9rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-shapes" id="bgShapes"></div>
+
+<!-- Sound Toggle -->
+<button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Toggle Sound">&#128266;</button>
+
+<!-- Header -->
+<header>
+  <div class="mascot-row">&#127922;&#127912;&#128218;&#129300;&#128640;</div>
+  <h1>Kids Fun Zone</h1>
+  <p>Play games, draw, learn & laugh!</p>
+</header>
+
+<!-- Nav -->
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="games" onclick="switchTab('games',this)">&#127918; Games</button>
+  <button class="tab-btn" data-tab="draw" onclick="switchTab('draw',this)">&#127912; Drawing</button>
+  <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz',this)">&#129504; Quizzes</button>
+  <button class="tab-btn" data-tab="jokes" onclick="switchTab('jokes',this)">&#129300; Jokes</button>
+  <button class="tab-btn" data-tab="puzzle" onclick="switchTab('puzzle',this)">&#128221; Puzzles</button>
+</nav>
+
+<!-- ===================== GAMES SECTION ===================== -->
+<div class="section active" id="sec-games">
+  <div class="section-title" style="background:linear-gradient(90deg,var(--pink),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Pick a Game!</div>
+  <div class="game-grid" id="gamePicker">
+    <div class="game-pick" onclick="openGame('ttt')">
+      <span class="gp-icon">&#10060;&#11036;&#11036;</span>
+      <h3>Tic-Tac-Toe</h3>
+      <p>Beat the computer!</p>
+    </div>
+    <div class="game-pick" onclick="openGame('memory')">
+      <span class="gp-icon">&#129504;&#128064;</span>
+      <h3>Memory Match</h3>
+      <p>Find matching pairs</p>
+    </div>
+    <div class="game-pick" onclick="openGame('snake')">
+      <span class="gp-icon">&#128013;&#127923;</span>
+      <h3>Snake</h3>
+      <p>Eat, grow & survive!</p>
+    </div>
+    <div class="game-pick" onclick="openGame('whack')">
+      <span class="gp-icon">&#128058;&#128074;</span>
+      <h3>Whack-a-Mole</h3>
+      <p>Tap the moles!</p>
+    </div>
+    <div class="game-pick" onclick="openGame('math')">
+      <span class="gp-icon">&#129518;&#127891;</span>
+      <h3>Math Challenge</h3>
+      <p>Solve quick math!</p>
+    </div>
+    <div class="game-pick" onclick="openGame('color')">
+      <span class="gp-icon">&#127912;&#10067;</span>
+      <h3>Color Guess</h3>
+      <p>Name the color!</p>
+    </div>
+    <div class="game-pick" onclick="openGame('reaction')">
+      <span class="gp-icon">&#9889;&#9201;</span>
+      <h3>Reaction Time</h3>
+      <p>Test your speed!</p>
+    </div>
+  </div>
+
+  <!-- TIC TAC TOE -->
+  <div class="card" id="game-ttt" style="display:none">
+    <button class="back-btn" onclick="closeGame()">&#8592; All Games</button>
+    <div class="section-title" style="color:var(--pink);">Tic-Tac-Toe</div>
+    <div class="ttt-status" id="tttStatus">Your turn (X)</div>
+    <div class="ttt-board" id="tttBoard"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="tool-btn" onclick="initTTT()">New Game</button>
+    </div>
+  </div>
+
+  <!-- MEMORY MATCH -->
+  <div class="card" id="game-memory" style="display:none">
+    <button class="back-btn" onclick="closeGame()">&#8592; All Games</button>
+    <div class="section-title" style="color:var(--purple);">Memory Match</div>
+    <div class="mem-stats">
+      <span>Moves: <span id="memMoves">0</span></span>
+      <span>Pairs: <span id="memPairs">0</span>/8</span>
+    </div>
+    <div class="memory-grid" id="memGrid"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="tool-btn" onclick="initMemory()">New Game</button>
+    </div>
+  </div>
+
+  <!-- SNAKE -->
+  <div class="card" id="game-snake" style="display:none">
+    <button class="back-btn" onclick="closeGame()">&#8592; All Games</button>
+    <div class="section-title" style="color:var(--green);">Snake</div>
+    <div class="snake-wrapper">
+      <div class="snake-info">
+        <span>Score: <span id="snakeScore">0</span></span>
+        <span>Best: <span id="snakeBest">0</span></span>
+      </div>
+      <canvas id="snakeCanvas" width="320" height="320"></canvas>
+      <div class="snake-controls">
+        <div></div>
+        <button class="snake-ctrl-btn" onclick="snakeDir('up')">&#9650;</button>
+        <div></div>
+        <button class="snake-ctrl-btn" onclick="snakeDir('left')">&#9664;</button>
+        <button class="snake-ctrl-btn" onclick="snakeDir('down')">&#9660;</button>
+        <button class="snake-ctrl-btn" onclick="snakeDir('right')">&#9654;</button>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="tool-btn" onclick="initSnake()">New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHACK A MOLE -->
+  <div class="card" id="game-whack" style="display:none">
+    <button class="back-btn" onclick="closeGame()">&#8592; All Games</button>
+    <div class="section-title" style="color:var(--yellow);">Whack-a-Mole</div>
+    <div class="whack-info">
+      <span>Score: <span id="whackScore">0</span></span>
+      <span>Time: <span id="whackTime">30</span>s</span>
+    </div>
+    <div class="whack-grid" id="whackGrid"></div>
+    <div style="text-align:center;margin-top:12px;">
+      <button class="tool-btn" onclick="initWhack()">Start Game</button>
+    </div>
+  </div>
+
+  <!-- MATH CHALLENGE -->
+  <div class="card" id="game-math" style="display:none">
+    <button class="back-btn" onclick="closeGame()">&#8592; All Games</button>
+    <div class="section-title" style="color:var(--orange);">Math Challenge</div>
+    <div class="math-timer"><div class="math-timer-bar" id="mathBar" style="width:100%"></div></div>
+    <div class="math-display" id="mathQuestion"></div>
+    <div class="math-input-wrap">
+      <input class="math-input" id="mathInput" placeholder="?" onkeydown="if(event.key==='Enter')checkMath()">
+      <button class="fun-btn pink-btn" onclick="checkMath()">Check</button>
+    </div>
+    <div class="math-result" id="mathResult"></div>
+    <div class="whack-info">
+      <span>Score: <span id="mathScore">0</span></span>
+      <span>Streak: <span id="mathStreak">0</span></span>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <button class="tool-btn" onclick="initMath()">New Game</button>
+    </div>
+  </div>
+
+  <!-- COLOR GUESS -->
+  <div class="card" id="game-color" style="display:none">
+    <button class="back-btn" onclick="closeGame()">&#8592; All Games</button>
+    <div class="section-title" style="color:var(--blue);">Color Guess</div>
+    <p style="text-align:center;color:var(--muted);margin-bottom:15px;">What color is this?</p>
+    <div class="color-box" id="colorBox"></div>
+    <div class="color-options" id="colorOpts"></div>
+    <div class="whack-info" style="margin-top:15px;">
+      <span>Score: <span id="colorScore">0</span></span>
+      <span>Round: <span id="colorRound">0</span>/10</span>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <button class="tool-btn" onclick="initColor()">New Game</button>
+    </div>
+  </div>
+
+  <!-- REACTION TIME -->
+  <div class="card" id="game-reaction" style="display:none">
+    <button class="back-btn" onclick="closeGame()">&#8592; All Games</button>
+    <div class="section-title" style="color:var(--red);">Reaction Time</div>
+    <p style="text-align:center;color:var(--muted);margin-bottom:10px;">Click when the box turns green!</p>
+    <div class="reaction-box reaction-idle" id="reactionBox" onclick="reactionClick()">
+      Click here to start
+    </div>
+    <div class="whack-info" style="margin-top:15px;">
+      <span>Best: <span id="reactionBest">--</span>ms</span>
+      <span>Last: <span id="reactionLast">--</span>ms</span>
+    </div>
+    <div style="text-align:center;margin-top:8px;">
+      <button class="tool-btn" onclick="resetReaction()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DRAWING SECTION ===================== -->
+<div class="section" id="sec-draw">
+  <div class="section-title" style="background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Art Studio</div>
+  <div class="card">
+    <div class="draw-toolbar">
+      <div class="color-dot active" style="background:#000" onclick="pickColor('#000000',this)"></div>
+      <div class="color-dot" style="background:#ff0000" onclick="pickColor('#ff0000',this)"></div>
+      <div class="color-dot" style="background:#ff6b9d" onclick="pickColor('#ff6b9d',this)"></div>
+      <div class="color-dot" style="background:#ff9f43" onclick="pickColor('#ff9f43',this)"></div>
+      <div class="color-dot" style="background:#ffd93d" onclick="pickColor('#ffd93d',this)"></div>
+      <div class="color-dot" style="background:#57d163" onclick="pickColor('#57d163',this)"></div>
+      <div class="color-dot" style="background:#4dc9f6" onclick="pickColor('#4dc9f6',this)"></div>
+      <div class="color-dot" style="background:#c44dff" onclick="pickColor('#c44dff',this)"></div>
+      <div class="color-dot" style="background:#8B4513" onclick="pickColor('#8B4513',this)"></div>
+      <div class="color-dot" style="background:#fff;border:2px solid #999;" onclick="pickColor('#ffffff',this)"></div>
+      <span style="color:var(--muted);font-size:0.85rem;font-weight:700;">Size:</span>
+      <input type="range" class="size-slider" min="2" max="40" value="6" id="brushSizer" oninput="brushSz=this.value">
+      <button class="tool-btn active" id="btnBrush" onclick="pickTool('brush')">Brush</button>
+      <button class="tool-btn" id="btnEraser" onclick="pickTool('eraser')">Eraser</button>
+      <button class="tool-btn" onclick="clearDraw()">Clear</button>
+      <button class="tool-btn" onclick="saveDraw()">Save</button>
+    </div>
+    <canvas id="drawCanvas" width="800" height="460"></canvas>
+  </div>
+</div>
+
+<!-- ===================== QUIZ SECTION ===================== -->
+<div class="section" id="sec-quiz">
+  <div class="section-title" style="background:linear-gradient(90deg,var(--blue),var(--green));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Fun Quizzes</div>
+  <div class="card">
+    <div class="quiz-cats" id="quizCats">
+      <button class="qcat-btn" style="background:linear-gradient(135deg,var(--green),var(--blue))" onclick="startQuiz('animals')">Animals</button>
+      <button class="qcat-btn" style="background:linear-gradient(135deg,var(--blue),var(--purple))" onclick="startQuiz('space')">Space</button>
+      <button class="qcat-btn" style="background:linear-gradient(135deg,var(--orange),var(--pink))" onclick="startQuiz('science')">Science</button>
+      <button class="qcat-btn" style="background:linear-gradient(135deg,var(--purple),var(--pink))" onclick="startQuiz('geography')">Geography</button>
+      <button class="qcat-btn" style="background:linear-gradient(135deg,var(--pink),var(--orange))" onclick="startQuiz('mixed')">Mixed</button>
+    </div>
+    <div id="quizPlay" style="display:none">
+      <div class="q-progress"><div class="q-progress-bar" id="qBar" style="width:0%"></div></div>
+      <div class="q-score" id="qScore">Score: 0</div>
+      <div class="quiz-question" id="qQuestion"></div>
+      <div class="quiz-options" id="qOptions"></div>
+    </div>
+    <div id="quizDone" style="display:none;text-align:center;">
+      <div style="font-size:3.5rem;margin-bottom:12px;" id="qEmoji"></div>
+      <h2 style="font-family:'Fredoka One',cursive;font-size:1.8rem;" id="qTitle"></h2>
+      <p style="color:var(--muted);margin:10px 0;" id="qDetail"></p>
+      <button class="fun-btn joke-btn" onclick="resetQuiz()">Play Again</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== JOKES & FACTS ===================== -->
+<div class="section" id="sec-jokes">
+  <div class="section-title" style="background:linear-gradient(90deg,var(--yellow),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Jokes & Fun Facts</div>
+  <div class="card">
+    <div class="joke-box">
+      <div style="font-size:2.8rem;">&#129300;</div>
+      <div class="joke-q" id="jkQuestion">Click the button for a joke!</div>
+      <div class="joke-a" id="jkAnswer"></div>
+      <button class="fun-btn joke-btn" onclick="tellJoke()">Tell Me a Joke!</button>
+      <button class="fun-btn fact-btn" onclick="tellFact()">Fun Fact!</button>
+    </div>
+  </div>
+  <div class="fact-box" id="factBox" style="display:none">
+    <div class="fact-label">Did You Know?</div>
+    <div id="factText"></div>
+  </div>
+</div>
+
+<!-- ===================== WORD PUZZLE ===================== -->
+<div class="section" id="sec-puzzle">
+  <div class="section-title" style="background:linear-gradient(90deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Word Scramble</div>
+  <div class="card">
+    <div class="scramble-hint" id="scrambleHint">Unscramble the word!</div>
+    <div class="scramble-display" id="scrambleWord"></div>
+    <div class="scramble-input-wrap">
+      <input class="scramble-input" id="scrambleInput" placeholder="Type answer..." onkeydown="if(event.key==='Enter')checkScramble()">
+      <button class="fun-btn joke-btn" onclick="checkScramble()">Check</button>
+    </div>
+    <div class="scramble-result" id="scrambleResult"></div>
+    <div class="scramble-score" id="scrambleScoreDisplay">Score: 0</div>
+    <div style="text-align:center;margin-top:10px;">
+      <button class="tool-btn" onclick="hintScramble()">Hint</button>
+      <button class="tool-btn" onclick="newScramble()">Next Word</button>
+    </div>
+  </div>
+</div>
+
+<!-- Result Overlay -->
+<div class="overlay" id="overlay">
+  <div class="overlay-box">
+    <h2 id="olTitle"></h2>
+    <p id="olMsg"></p>
+    <button onclick="closeOverlay()">Yay!</button>
+  </div>
+</div>
+
+<footer>
+  <p>Made with &#10084;&#65039; for awesome kids!</p>
+</footer>
+
+<script>
+// ============================================================
+// SOUND ENGINE (Web Audio API - no files needed!)
+// ============================================================
+let audioCtx = null;
+let soundOn = true;
+
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById('soundToggle').innerHTML = soundOn ? '&#128266;' : '&#128263;';
+  if (soundOn) sfx('click');
+}
+
+function sfx(type) {
+  if (!soundOn) return;
+  const ctx = getAudio();
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  switch(type) {
+    case 'click':
+      osc.type = 'sine'; osc.frequency.setValueAtTime(800, now);
+      osc.frequency.exponentialRampToValueAtTime(600, now + 0.08);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.start(now); osc.stop(now + 0.1);
+      break;
+    case 'pop':
+      osc.type = 'sine'; osc.frequency.setValueAtTime(400, now);
+      osc.frequency.exponentialRampToValueAtTime(900, now + 0.06);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.start(now); osc.stop(now + 0.1);
+      break;
+    case 'win':
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(523, now);
+      osc.frequency.setValueAtTime(659, now + 0.12);
+      osc.frequency.setValueAtTime(784, now + 0.24);
+      osc.frequency.setValueAtTime(1047, now + 0.36);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.linearRampToValueAtTime(0.1, now + 0.2);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+      osc.start(now); osc.stop(now + 0.55);
+      break;
+    case 'wrong':
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(150, now + 0.25);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.3);
+      break;
+    case 'eat':
+      osc.type = 'sine'; osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(600, now + 0.15);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc.start(now); osc.stop(now + 0.18);
+      break;
+    case 'flip':
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(500, now);
+      osc.frequency.exponentialRampToValueAtTime(1200, now + 0.05);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.start(now); osc.stop(now + 0.08);
+      break;
+    case 'match':
+      osc.type = 'sine'; osc.frequency.setValueAtTime(600, now);
+      osc.frequency.setValueAtTime(800, now + 0.08);
+      osc.frequency.setValueAtTime(1000, now + 0.16);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.3);
+      break;
+    case 'whack':
+      osc.type = 'square'; osc.frequency.setValueAtTime(200, now);
+      osc.frequency.exponentialRampToValueAtTime(80, now + 0.12);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now); osc.stop(now + 0.15);
+      // Add noise burst
+      const n = ctx.createBufferSource();
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.1, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.1;
+      n.buffer = buf;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.15, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      n.connect(ng); ng.connect(ctx.destination);
+      n.start(now); n.stop(now + 0.1);
+      break;
+    case 'tick':
+      osc.type = 'sine'; osc.frequency.setValueAtTime(1000, now);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.start(now); osc.stop(now + 0.04);
+      break;
+    case 'whoosh':
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(100, now);
+      osc.frequency.exponentialRampToValueAtTime(1000, now + 0.15);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.start(now); osc.stop(now + 0.2);
+      break;
+    case 'drum':
+      osc.type = 'sine'; osc.frequency.setValueAtTime(150, now);
+      osc.frequency.exponentialRampToValueAtTime(50, now + 0.1);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.start(now); osc.stop(now + 0.15);
+      break;
+    case 'ding':
+      osc.type = 'sine'; osc.frequency.setValueAtTime(1200, now);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      osc.start(now); osc.stop(now + 0.4);
+      break;
+  }
+}
+
+// ============================================================
+// BACKGROUND & PARTICLES
+// ============================================================
+(function() {
+  const bg = document.getElementById('bgShapes');
+  const colors = ['#ff6b9d','#c44dff','#4dc9f6','#57d163','#ffd93d','#ff9f43'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('div');
+    s.className = 'shape';
+    const size = 80 + Math.random() * 250;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.background = colors[i % colors.length];
+    s.style.setProperty('--dur', (8 + Math.random() * 12) + 's');
+    s.style.setProperty('--tx', (Math.random() * 80 - 40) + 'px');
+    s.style.setProperty('--ty', (Math.random() * 80 - 40) + 'px');
+    bg.appendChild(s);
+  }
+  // Floating emojis
+  const emojis = ['&#127922;','&#127912;','&#129300;','&#128640;','&#127775;','&#128054;','&#127919;','&#10024;'];
+  for (let i = 0; i < 6; i++) {
+    const e = document.createElement('div');
+    e.className = 'float-emoji';
+    e.innerHTML = emojis[i % emojis.length];
+    e.style.left = (10 + Math.random() * 80) + '%';
+    e.style.top = (10 + Math.random() * 80) + '%';
+    e.style.setProperty('--dur', (4 + Math.random() * 5) + 's');
+    document.body.appendChild(e);
+  }
+})();
+
+// Click particles
+document.addEventListener('click', e => {
+  if (e.target.closest('.sound-toggle')) return;
+  const colors = ['#ff6b9d','#c44dff','#4dc9f6','#57d163','#ffd93d'];
+  for (let i = 0; i < 6; i++) {
+    const p = document.createElement('div');
+    p.className = 'click-particle';
+    p.style.left = e.clientX + 'px';
+    p.style.top = e.clientY + 'px';
+    p.style.background = colors[i % colors.length];
+    const angle = (Math.PI * 2 / 6) * i + Math.random() * 0.5;
+    const dist = 20 + Math.random() * 30;
+    p.style.setProperty('--px', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--py', Math.sin(angle) * dist + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 600);
+  }
+});
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(tab, btn) {
+  sfx('whoosh');
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============================================================
+// CONFETTI
+// ============================================================
+function boom() {
+  sfx('win');
+  const colors = ['#ff6b9d','#c44dff','#4dc9f6','#57d163','#ffd93d','#ff9f43','#ff6b6b'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.top = '-10px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.width = (5 + Math.random() * 12) + 'px';
+    c.style.height = (5 + Math.random() * 12) + 'px';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+    c.style.setProperty('--dur', (1.5 + Math.random() * 2.5) + 's');
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+// ============================================================
+// OVERLAY
+// ============================================================
+function showOverlay(title, msg) {
+  document.getElementById('olTitle').textContent = title;
+  document.getElementById('olMsg').textContent = msg;
+  document.getElementById('overlay').classList.add('show');
+}
+function closeOverlay() {
+  sfx('click');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ============================================================
+// GAME NAVIGATION
+// ============================================================
+const GAME_IDS = ['ttt','memory','snake','whack','math','color','reaction'];
+function openGame(g) {
+  sfx('whoosh');
+  document.getElementById('gamePicker').style.display = 'none';
+  document.getElementById('game-' + g).style.display = 'block';
+  if (g === 'ttt') initTTT();
+  if (g === 'memory') initMemory();
+  if (g === 'snake') initSnake();
+  if (g === 'whack') initWhack();
+  if (g === 'math') initMath();
+  if (g === 'color') initColor();
+  if (g === 'reaction') resetReaction();
+}
+function closeGame() {
+  sfx('click');
+  document.getElementById('gamePicker').style.display = '';
+  GAME_IDS.forEach(g => document.getElementById('game-' + g).style.display = 'none');
+  if (snakeInterval) { clearInterval(snakeInterval); snakeInterval = null; }
+  if (whackTimer) { clearInterval(whackTimer); whackTimer = null; }
+  if (whackMoleTimer) { clearTimeout(whackMoleTimer); whackMoleTimer = null; }
+  if (mathTimerInterval) { clearInterval(mathTimerInterval); mathTimerInterval = null; }
+}
+
+// ============================================================
+// TIC TAC TOE
+// ============================================================
+let tttB, tttTurn, tttDone;
+const TTT_WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+function initTTT() {
+  sfx('click');
+  tttB = Array(9).fill('');
+  tttTurn = 'X'; tttDone = false;
+  document.getElementById('tttStatus').textContent = 'Your turn (X)';
+  const board = document.getElementById('tttBoard');
+  board.innerHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const c = document.createElement('div');
+    c.className = 'ttt-cell';
+    c.onclick = () => tttPlay(i);
+    board.appendChild(c);
+  }
+}
+
+function tttPlay(i) {
+  if (tttDone || tttB[i] || tttTurn !== 'X') return;
+  sfx('pop');
+  tttB[i] = 'X'; renderTTT();
+  const w = tttCheck();
+  if (w) { tttWin(w, 'X'); return; }
+  if (!tttB.includes('')) { document.getElementById('tttStatus').textContent = "It's a Draw!"; sfx('wrong'); tttDone = true; return; }
+  tttTurn = 'O';
+  document.getElementById('tttStatus').textContent = "Computer's turn...";
+  setTimeout(tttAI, 400);
+}
+
+function tttAI() {
+  if (tttDone) return;
+  let move = -1;
+  for (const l of TTT_WINS) { const v = l.map(i => tttB[i]); if (v.filter(x => x==='O').length===2 && v.includes('')) { move = l[v.indexOf('')]; break; } }
+  if (move===-1) for (const l of TTT_WINS) { const v = l.map(i => tttB[i]); if (v.filter(x => x==='X').length===2 && v.includes('')) { move = l[v.indexOf('')]; break; } }
+  if (move===-1 && tttB[4]==='') move = 4;
+  if (move===-1) { const corners = [0,2,6,8].filter(i=>tttB[i]===''); if(corners.length) move = corners[Math.floor(Math.random()*corners.length)]; }
+  if (move===-1) { const e = tttB.map((v,i)=>v===''?i:-1).filter(i=>i>=0); move = e[Math.floor(Math.random()*e.length)]; }
+  sfx('pop');
+  tttB[move] = 'O'; renderTTT();
+  const w = tttCheck();
+  if (w) { tttWin(w, 'O'); return; }
+  if (!tttB.includes('')) { document.getElementById('tttStatus').textContent = "It's a Draw!"; sfx('wrong'); tttDone = true; return; }
+  tttTurn = 'X';
+  document.getElementById('tttStatus').textContent = 'Your turn (X)';
+}
+
+function renderTTT() {
+  const cells = document.querySelectorAll('.ttt-cell');
+  cells.forEach((c, i) => { c.textContent = tttB[i]; c.className = 'ttt-cell' + (tttB[i] ? ' ' + tttB[i].toLowerCase() : ''); });
+}
+
+function tttCheck() {
+  for (const [a,b,c] of TTT_WINS) { if (tttB[a] && tttB[a]===tttB[b] && tttB[b]===tttB[c]) return [a,b,c]; } return null;
+}
+
+function tttWin(line, who) {
+  tttDone = true;
+  const cells = document.querySelectorAll('.ttt-cell');
+  line.forEach(i => cells[i].classList.add('win'));
+  if (who === 'X') {
+    document.getElementById('tttStatus').textContent = 'You Win!';
+    boom();
+  } else {
+    document.getElementById('tttStatus').textContent = 'Computer Wins!';
+    sfx('wrong');
+  }
+}
+initTTT();
+
+// ============================================================
+// MEMORY MATCH
+// ============================================================
+let memCards, memFlipped, memMatched, memMoveCount, memLocked;
+const MEM_EMOJIS = ['&#128049;','&#128054;','&#129409;','&#128040;','&#129433;','&#128038;','&#128045;','&#129412;'];
+
+function initMemory() {
+  sfx('click');
+  memFlipped = []; memMatched = 0; memMoveCount = 0; memLocked = false;
+  document.getElementById('memMoves').textContent = 0;
+  document.getElementById('memPairs').textContent = 0;
+  const grid = document.getElementById('memGrid');
+  grid.innerHTML = '';
+  const pairs = [...MEM_EMOJIS, ...MEM_EMOJIS];
+  memCards = pairs.sort(() => Math.random() - 0.5);
+  memCards.forEach((emoji, i) => {
+    const card = document.createElement('div');
+    card.className = 'mem-card';
+    card.innerHTML = `<div class="face front-face">&#10067;</div><div class="face back-face">${emoji}</div>`;
+    card.onclick = () => flipMem(i, card);
+    grid.appendChild(card);
+  });
+}
+
+function flipMem(i, card) {
+  if (memLocked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  sfx('flip');
+  card.classList.add('flipped');
+  memFlipped.push({ index: i, card });
+  if (memFlipped.length === 2) {
+    memMoveCount++;
+    document.getElementById('memMoves').textContent = memMoveCount;
+    memLocked = true;
+    const [a, b] = memFlipped;
+    if (memCards[a.index] === memCards[b.index]) {
+      setTimeout(() => {
+        sfx('match');
+        a.card.classList.add('matched');
+        b.card.classList.add('matched');
+        memMatched++;
+        document.getElementById('memPairs').textContent = memMatched;
+        memFlipped = []; memLocked = false;
+        if (memMatched === 8) { boom(); showOverlay('Amazing!', 'You found all pairs in ' + memMoveCount + ' moves!'); }
+      }, 400);
+    } else {
+      setTimeout(() => {
+        sfx('wrong');
+        a.card.classList.remove('flipped');
+        b.card.classList.remove('flipped');
+        memFlipped = []; memLocked = false;
+      }, 900);
+    }
+  }
+}
+initMemory();
+
+// ============================================================
+// SNAKE
+// ============================================================
+let snake, snakeDir_val, snakeFood, snakeScore_val, snakeBest = 0, snakeInterval, snakeGameSize = 20;
+
+function initSnake() {
+  sfx('click');
+  if (snakeInterval) clearInterval(snakeInterval);
+  snake = [{ x: 10, y: 10 }];
+  snakeDir_val = { x: 1, y: 0 };
+  snakeScore_val = 0;
+  document.getElementById('snakeScore').textContent = 0;
+  placeFood();
+  snakeInterval = setInterval(snakeTick, 140);
+}
+
+function placeFood() {
+  do { snakeFood = { x: Math.floor(Math.random() * snakeGameSize), y: Math.floor(Math.random() * snakeGameSize) }; }
+  while (snake.some(s => s.x === snakeFood.x && s.y === snakeFood.y));
+}
+
+function snakeTick() {
+  const head = { x: snake[0].x + snakeDir_val.x, y: snake[0].y + snakeDir_val.y };
+  if (head.x < 0 || head.x >= snakeGameSize || head.y < 0 || head.y >= snakeGameSize || snake.some(s => s.x === head.x && s.y === head.y)) {
+    clearInterval(snakeInterval); snakeInterval = null;
+    sfx('drum');
+    if (snakeScore_val > snakeBest) { snakeBest = snakeScore_val; document.getElementById('snakeBest').textContent = snakeBest; }
+    showOverlay('Game Over!', 'Your score: ' + snakeScore_val);
+    return;
+  }
+  snake.unshift(head);
+  if (head.x === snakeFood.x && head.y === snakeFood.y) {
+    sfx('eat');
+    snakeScore_val++;
+    document.getElementById('snakeScore').textContent = snakeScore_val;
+    placeFood();
+  } else { snake.pop(); }
+  drawSnake();
+}
+
+function drawSnake() {
+  const canvas = document.getElementById('snakeCanvas');
+  const ctx = canvas.getContext('2d');
+  const cell = canvas.width / snakeGameSize;
+  ctx.fillStyle = '#111'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.02)';
+  for (let i = 0; i < snakeGameSize; i++) {
+    ctx.beginPath(); ctx.moveTo(i*cell,0); ctx.lineTo(i*cell,canvas.height); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,i*cell); ctx.lineTo(canvas.width,i*cell); ctx.stroke();
+  }
+  // Food with glow
+  ctx.shadowColor = '#ff6b6b'; ctx.shadowBlur = 10;
+  ctx.fillStyle = '#ff6b6b';
+  ctx.beginPath(); ctx.arc(snakeFood.x*cell+cell/2, snakeFood.y*cell+cell/2, cell/2.5, 0, Math.PI*2); ctx.fill();
+  ctx.shadowBlur = 0;
+  // Snake
+  snake.forEach((s, i) => {
+    const t = i / Math.max(snake.length - 1, 1);
+    const r = Math.round(87 - t * 30); const g = Math.round(209 - t * 80); const b = Math.round(99 + t * 50);
+    ctx.fillStyle = `rgb(${r},${g},${b})`;
+    ctx.beginPath(); ctx.roundRect(s.x*cell+1, s.y*cell+1, cell-2, cell-2, 5); ctx.fill();
+    if (i === 0) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x*cell+cell*0.35, s.y*cell+cell*0.35, 2, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(s.x*cell+cell*0.65, s.y*cell+cell*0.35, 2, 0, Math.PI*2); ctx.fill(); }
+  });
+}
+
+function snakeDir(d) {
+  const dirs = { up:{x:0,y:-1}, down:{x:0,y:1}, left:{x:-1,y:0}, right:{x:1,y:0} };
+  const nd = dirs[d];
+  if (nd.x !== -snakeDir_val.x || nd.y !== -snakeDir_val.y) snakeDir_val = nd;
+}
+
+document.addEventListener('keydown', e => {
+  const map = { ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right', w:'up', s:'down', a:'left', d:'right' };
+  if (map[e.key]) { e.preventDefault(); snakeDir(map[e.key]); }
+});
+
+// ============================================================
+// WHACK A MOLE
+// ============================================================
+let whackScore_val, whackTimeLeft, whackTimer, whackMoleTimer, whackActive = false;
+
+function initWhack() {
+  sfx('click');
+  if (whackTimer) clearInterval(whackTimer);
+  if (whackMoleTimer) clearTimeout(whackMoleTimer);
+  whackScore_val = 0; whackTimeLeft = 30; whackActive = false;
+  document.getElementById('whackScore').textContent = 0;
+  document.getElementById('whackTime').textContent = 30;
+  const grid = document.getElementById('whackGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const hole = document.createElement('div');
+    hole.className = 'mole-hole';
+    hole.dataset.index = i;
+    hole.onclick = () => whackHit(i, hole);
+    grid.appendChild(hole);
+  }
+  // Start on first click
+  if (!whackActive) {
+    whackActive = true;
+    whackTimer = setInterval(() => {
+      whackTimeLeft--;
+      document.getElementById('whackTime').textContent = whackTimeLeft;
+      sfx('tick');
+      if (whackTimeLeft <= 0) {
+        clearInterval(whackTimer); whackTimer = null;
+        clearTimeout(whackMoleTimer); whackMoleTimer = null;
+        whackActive = false;
+        boom();
+        showOverlay('Time Up!', 'You whacked ' + whackScore_val + ' moles!');
+      }
+    }, 1000);
+    showMole();
+  }
+}
+
+function showMole() {
+  if (!whackActive) return;
+  const holes = document.querySelectorAll('.mole-hole');
+  holes.forEach(h => h.classList.remove('mole-up'));
+  const idx = Math.floor(Math.random() * 9);
+  holes[idx].classList.add('mole-up');
+  holes[idx].textContent = '';
+  const moleEmojis = ['&#128058;','&#128056;','&#128045;'];
+  holes[idx].innerHTML = moleEmojis[Math.floor(Math.random()*moleEmojis.length)];
+  const delay = Math.max(500, 1200 - whackScore_val * 30);
+  whackMoleTimer = setTimeout(() => {
+    holes[idx].classList.remove('mole-up');
+    holes[idx].innerHTML = '';
+    setTimeout(showMole, 200 + Math.random() * 400);
+  }, delay);
+}
+
+function whackHit(i, hole) {
+  if (!hole.classList.contains('mole-up')) return;
+  sfx('whack');
+  hole.classList.remove('mole-up');
+  hole.classList.add('whacked');
+  whackScore_val++;
+  document.getElementById('whackScore').textContent = whackScore_val;
+  hole.innerHTML = '&#128074;';
+  setTimeout(() => { hole.classList.remove('whacked'); hole.innerHTML = ''; }, 300);
+}
+
+// ============================================================
+// MATH CHALLENGE
+// ============================================================
+let mathAnswer, mathScore_val, mathStreak, mathTimeLeft, mathTimerInterval, mathMaxTime = 10;
+
+function initMath() {
+  sfx('click');
+  if (mathTimerInterval) clearInterval(mathTimerInterval);
+  mathScore_val = 0; mathStreak = 0; mathTimeLeft = mathMaxTime * 10;
+  document.getElementById('mathScore').textContent = 0;
+  document.getElementById('mathStreak').textContent = 0;
+  document.getElementById('mathResult').textContent = '';
+  newMathQuestion();
+}
+
+function newMathQuestion() {
+  const ops = ['+', '-', '\u00d7'];
+  const op = ops[Math.floor(Math.random() * ops.length)];
+  let a, b;
+  if (op === '\u00d7') { a = Math.floor(Math.random()*12)+1; b = Math.floor(Math.random()*12)+1; }
+  else if (op === '-') { a = Math.floor(Math.random()*50)+10; b = Math.floor(Math.random()*a); }
+  else { a = Math.floor(Math.random()*50)+1; b = Math.floor(Math.random()*50)+1; }
+  mathAnswer = op === '\u00d7' ? a*b : op === '-' ? a-b : a+b;
+  document.getElementById('mathQuestion').textContent = a + ' ' + op + ' ' + b + ' = ?';
+  document.getElementById('mathInput').value = '';
+  document.getElementById('mathInput').focus();
+  document.getElementById('mathResult').textContent = '';
+  mathTimeLeft = mathMaxTime * 10;
+  if (mathTimerInterval) clearInterval(mathTimerInterval);
+  mathTimerInterval = setInterval(() => {
+    mathTimeLeft--;
+    document.getElementById('mathBar').style.width = (mathTimeLeft / (mathMaxTime * 10) * 100) + '%';
+    if (mathTimeLeft <= 0) { clearInterval(mathTimerInterval); sfx('drum'); showOverlay('Time Up!', 'Score: ' + mathScore_val + ' | Best streak: ' + mathStreak); }
+  }, 100);
+}
+
+function checkMath() {
+  const ans = parseInt(document.getElementById('mathInput').value);
+  if (isNaN(ans)) return;
+  if (ans === mathAnswer) {
+    sfx('ding');
+    mathScore_val++;
+    mathStreak++;
+    document.getElementById('mathScore').textContent = mathScore_val;
+    document.getElementById('mathStreak').textContent = mathStreak;
+    document.getElementById('mathResult').innerHTML = '<span style="color:var(--green)">Correct!</span>';
+    newMathQuestion();
+  } else {
+    sfx('wrong');
+    mathStreak = 0;
+    document.getElementById('mathStreak').textContent = 0;
+    document.getElementById('mathResult').innerHTML = '<span style="color:var(--red)">Try again!</span>';
+    document.getElementById('mathInput').value = '';
+  }
+}
+
+// ============================================================
+// COLOR GUESS
+// ============================================================
+const COLOR_NAMES = [
+  { name: 'Red', rgb: [220,50,50] },
+  { name: 'Blue', rgb: [50,100,220] },
+  { name: 'Green', rgb: [50,180,70] },
+  { name: 'Yellow', rgb: [240,210,40] },
+  { name: 'Orange', rgb: [240,150,30] },
+  { name: 'Purple', rgb: [160,50,220] },
+  { name: 'Pink', rgb: [240,120,170] },
+  { name: 'Cyan', rgb: [50,200,220] },
+  { name: 'Brown', rgb: [140,80,30] },
+  { name: 'Lime', rgb: [120,230,50] },
+  { name: 'Navy', rgb: [30,30,120] },
+  { name: 'Coral', rgb: [255,127,80] },
+  { name: 'Teal', rgb: [0,128,128] },
+  { name: 'Gold', rgb: [255,200,0] },
+  { name: 'Maroon', rgb: [128,0,0] },
+  { name: 'Lavender', rgb: [180,150,230] },
+  { name: 'Olive', rgb: [128,128,0] },
+  { name: 'Salmon', rgb: [250,128,114] },
+];
+let colorScore_val, colorRound, colorTarget;
+
+function initColor() {
+  sfx('click');
+  colorScore_val = 0; colorRound = 0;
+  document.getElementById('colorScore').textContent = 0;
+  document.getElementById('colorRound').textContent = 0;
+  newColorRound();
+}
+
+function newColorRound() {
+  colorRound++;
+  if (colorRound > 10) { boom(); showOverlay('Great Job!', 'Color score: ' + colorScore_val + '/10'); return; }
+  document.getElementById('colorRound').textContent = colorRound;
+  const target = COLOR_NAMES[Math.floor(Math.random() * COLOR_NAMES.length)];
+  colorTarget = target;
+  // Add slight randomness to make it fun
+  const r = Math.min(255, Math.max(0, target.rgb[0] + Math.floor(Math.random()*40-20)));
+  const g = Math.min(255, Math.max(0, target.rgb[1] + Math.floor(Math.random()*40-20)));
+  const b = Math.min(255, Math.max(0, target.rgb[2] + Math.floor(Math.random()*40-20)));
+  document.getElementById('colorBox').style.background = `rgb(${r},${g},${b})`;
+  // Create options
+  const opts = document.getElementById('colorOpts');
+  opts.innerHTML = '';
+  let choices = [target];
+  while (choices.length < 6) {
+    const c = COLOR_NAMES[Math.floor(Math.random() * COLOR_NAMES.length)];
+    if (!choices.find(ch => ch.name === c.name)) choices.push(c);
+  }
+  choices.sort(() => Math.random() - 0.5);
+  choices.forEach(c => {
+    const btn = document.createElement('div');
+    btn.className = 'color-opt';
+    btn.textContent = c.name;
+    btn.onclick = () => answerColor(c, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerColor(c, btn) {
+  const opts = document.querySelectorAll('.color-opt');
+  opts.forEach(o => o.onclick = null);
+  if (c.name === colorTarget.name) {
+    sfx('ding');
+    colorScore_val++;
+    btn.classList.add('correct');
+    document.getElementById('colorScore').textContent = colorScore_val;
+  } else {
+    sfx('wrong');
+    btn.classList.add('wrong');
+    opts.forEach(o => { if (o.textContent === colorTarget.name) o.classList.add('correct'); });
+  }
+  setTimeout(newColorRound, 1200);
+}
+
+// ============================================================
+// REACTION TIME
+// ============================================================
+let reactionState = 'idle', reactionTimeout, reactionStartTime, reactionBest = Infinity;
+
+function resetReaction() {
+  sfx('click');
+  if (reactionTimeout) clearTimeout(reactionTimeout);
+  reactionState = 'idle';
+  const box = document.getElementById('reactionBox');
+  box.className = 'reaction-box reaction-idle';
+  box.innerHTML = 'Click here to start';
+  document.getElementById('reactionBest').textContent = '--';
+  document.getElementById('reactionLast').textContent = '--';
+}
+
+function reactionClick() {
+  const box = document.getElementById('reactionBox');
+  if (reactionState === 'idle') {
+    sfx('click');
+    reactionState = 'waiting';
+    box.className = 'reaction-box reaction-wait';
+    box.innerHTML = 'Wait for green...<br><span style="font-size:0.9rem;opacity:0.7">Don\'t click yet!</span>';
+    const delay = 1500 + Math.random() * 3500;
+    reactionTimeout = setTimeout(() => {
+      reactionState = 'ready';
+      box.className = 'reaction-box reaction-ready';
+      box.innerHTML = 'CLICK NOW!';
+      reactionStartTime = performance.now();
+    }, delay);
+  } else if (reactionState === 'waiting') {
+    clearTimeout(reactionTimeout);
+    sfx('wrong');
+    reactionState = 'idle';
+    box.className = 'reaction-box reaction-idle';
+    box.innerHTML = 'Too early!<br><span style="font-size:0.9rem;opacity:0.7">Click to try again</span>';
+  } else if (reactionState === 'ready') {
+    const time = Math.round(performance.now() - reactionStartTime);
+    sfx('ding');
+    if (time < reactionBest) { reactionBest = time; document.getElementById('reactionBest').textContent = time; }
+    document.getElementById('reactionLast').textContent = time;
+    reactionState = 'idle';
+    box.className = 'reaction-box reaction-idle';
+    let rating = time < 200 ? 'Lightning fast!' : time < 300 ? 'Super quick!' : time < 400 ? 'Pretty fast!' : 'Good try!';
+    box.innerHTML = `<div class="reaction-result">${time}ms</div><div style="margin-top:8px;font-size:1rem;">${rating}<br>Click to try again</div>`;
+  }
+}
+
+// ============================================================
+// DRAWING
+// ============================================================
+const dCanvas = document.getElementById('drawCanvas');
+const dCtx = dCanvas.getContext('2d');
+let dDrawing = false, dColor = '#000000', brushSz = 6, dTool = 'brush';
+
+dCanvas.addEventListener('mousedown', e => { dDrawing = true; dStart(e); });
+dCanvas.addEventListener('mousemove', e => { if (dDrawing) dDo(e); });
+dCanvas.addEventListener('mouseup', () => dDrawing = false);
+dCanvas.addEventListener('mouseleave', () => dDrawing = false);
+dCanvas.addEventListener('touchstart', e => { e.preventDefault(); dDrawing = true; dStart(e.touches[0]); });
+dCanvas.addEventListener('touchmove', e => { e.preventDefault(); if (dDrawing) dDo(e.touches[0]); });
+dCanvas.addEventListener('touchend', () => dDrawing = false);
+
+function dPos(e) {
+  const r = dCanvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * (dCanvas.width / r.width), y: (e.clientY - r.top) * (dCanvas.height / r.height) };
+}
+function dStart(e) { const p = dPos(e); dCtx.beginPath(); dCtx.moveTo(p.x, p.y); }
+function dDo(e) {
+  const p = dPos(e);
+  dCtx.lineWidth = brushSz; dCtx.lineCap = 'round';
+  dCtx.strokeStyle = dTool === 'eraser' ? '#ffffff' : dColor;
+  dCtx.lineTo(p.x, p.y); dCtx.stroke();
+}
+function pickColor(c, btn) {
+  sfx('pop');
+  dColor = c; dTool = 'brush';
+  document.getElementById('btnBrush').classList.add('active');
+  document.getElementById('btnEraser').classList.remove('active');
+  document.querySelectorAll('.color-dot').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function pickTool(t) {
+  sfx('click');
+  dTool = t;
+  document.getElementById('btnBrush').classList.toggle('active', t === 'brush');
+  document.getElementById('btnEraser').classList.toggle('active', t === 'eraser');
+}
+function clearDraw() { sfx('whoosh'); dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height); }
+function saveDraw() {
+  sfx('ding');
+  const a = document.createElement('a');
+  a.download = 'my-drawing.png';
+  a.href = dCanvas.toDataURL();
+  a.click();
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+const QUIZ_DATA = {
+  animals: [
+    { q: "What is the fastest land animal?", o: ["Cheetah","Lion","Horse","Gazelle"], a: 0 },
+    { q: "How many legs does a spider have?", o: ["6","8","10","4"], a: 1 },
+    { q: "What is the largest animal in the world?", o: ["Elephant","Blue Whale","Giraffe","Shark"], a: 1 },
+    { q: "Which bird can fly backwards?", o: ["Eagle","Penguin","Hummingbird","Owl"], a: 2 },
+    { q: "What is a baby cat called?", o: ["Puppy","Kitten","Cub","Foal"], a: 1 },
+    { q: "How many hearts does an octopus have?", o: ["1","2","3","4"], a: 2 },
+    { q: "What animal is known for changing colors?", o: ["Chameleon","Frog","Parrot","Goldfish"], a: 0 },
+    { q: "Which animal sleeps the most?", o: ["Cat","Koala","Sloth","Dog"], a: 1 },
+  ],
+  space: [
+    { q: "What planet is known as the Red Planet?", o: ["Venus","Mars","Jupiter","Saturn"], a: 1 },
+    { q: "What is the biggest planet in our solar system?", o: ["Saturn","Neptune","Jupiter","Uranus"], a: 2 },
+    { q: "How many planets are in our solar system?", o: ["7","8","9","10"], a: 1 },
+    { q: "What is the name of NASA's famous telescope?", o: ["Hubble","Explorer","Voyager","Pioneer"], a: 0 },
+    { q: "Which planet has the most rings?", o: ["Jupiter","Saturn","Neptune","Uranus"], a: 1 },
+    { q: "What galaxy do we live in?", o: ["Andromeda","Milky Way","Triangulum","Whirlpool"], a: 1 },
+    { q: "What is the closest star to Earth?", o: ["Proxima Centauri","The Sun","Sirius","Polaris"], a: 1 },
+    { q: "What is a space traveler called?", o: ["Pilot","Astronaut","Captain","Cosmonaut"], a: 1 },
+  ],
+  science: [
+    { q: "What is H2O commonly known as?", o: ["Salt","Water","Sugar","Oxygen"], a: 1 },
+    { q: "What gas do plants absorb?", o: ["Oxygen","Nitrogen","Carbon Dioxide","Helium"], a: 2 },
+    { q: "What is the hardest natural substance?", o: ["Gold","Iron","Diamond","Steel"], a: 2 },
+    { q: "What part of the plant makes food?", o: ["Root","Stem","Leaf","Flower"], a: 2 },
+    { q: "How many bones are in the adult human body?", o: ["186","206","226","256"], a: 1 },
+    { q: "What force keeps us on the ground?", o: ["Magnetism","Friction","Gravity","Tension"], a: 2 },
+    { q: "What organ pumps blood?", o: ["Brain","Lungs","Heart","Liver"], a: 2 },
+    { q: "What is the chemical symbol for gold?", o: ["Go","Gd","Au","Ag"], a: 2 },
+  ],
+  geography: [
+    { q: "What is the largest ocean on Earth?", o: ["Atlantic","Indian","Pacific","Arctic"], a: 2 },
+    { q: "What is the longest river in the world?", o: ["Amazon","Nile","Mississippi","Yangtze"], a: 1 },
+    { q: "Which continent has the most countries?", o: ["Asia","Europe","Africa","South America"], a: 2 },
+    { q: "What is the smallest country in the world?", o: ["Monaco","Vatican City","San Marino","Liechtenstein"], a: 1 },
+    { q: "What is the tallest mountain on Earth?", o: ["K2","Kangchenjunga","Mount Everest","Lhotse"], a: 2 },
+    { q: "Which country has the most people?", o: ["USA","India","China","Indonesia"], a: 1 },
+    { q: "What is the largest desert in the world?", o: ["Sahara","Antarctic","Gobi","Arabian"], a: 1 },
+    { q: "What is the capital of France?", o: ["London","Berlin","Paris","Madrid"], a: 2 },
+  ],
+  mixed: []
+};
+QUIZ_DATA.mixed = [...QUIZ_DATA.animals.slice(0,2), ...QUIZ_DATA.space.slice(0,2), ...QUIZ_DATA.science.slice(0,2), ...QUIZ_DATA.geography.slice(0,2)];
+
+let qQuestions, qIdx, qScore, qAnswered;
+
+function startQuiz(cat) {
+  sfx('whoosh');
+  qQuestions = [...QUIZ_DATA[cat]].sort(() => Math.random() - 0.5);
+  qIdx = 0; qScore = 0; qAnswered = false;
+  document.getElementById('quizCats').style.display = 'none';
+  document.getElementById('quizPlay').style.display = 'block';
+  document.getElementById('quizDone').style.display = 'none';
+  showQ();
+}
+
+function showQ() {
+  if (qIdx >= qQuestions.length) { endQuiz(); return; }
+  qAnswered = false;
+  const q = qQuestions[qIdx];
+  document.getElementById('qQuestion').textContent = q.q;
+  document.getElementById('qScore').textContent = 'Score: ' + qScore + '/' + qQuestions.length;
+  document.getElementById('qBar').style.width = (qIdx / qQuestions.length * 100) + '%';
+  const opts = document.getElementById('qOptions');
+  opts.innerHTML = '';
+  q.o.forEach((opt, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'q-option';
+    btn.textContent = opt;
+    btn.onclick = () => answerQ(i, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answerQ(idx, btn) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const q = qQuestions[qIdx];
+  const opts = document.querySelectorAll('.q-option');
+  opts[q.a].classList.add('correct');
+  if (idx === q.a) { qScore++; sfx('ding'); }
+  else { btn.classList.add('wrong'); sfx('wrong'); }
+  qIdx++;
+  setTimeout(showQ, 1000);
+}
+
+function endQuiz() {
+  document.getElementById('quizPlay').style.display = 'none';
+  document.getElementById('quizDone').style.display = 'block';
+  const pct = qScore / qQuestions.length;
+  let emoji, title;
+  if (pct === 1) { emoji = '&#127942;'; title = 'Perfect Score!'; boom(); }
+  else if (pct >= 0.7) { emoji = '&#128079;'; title = 'Great Job!'; sfx('win'); }
+  else if (pct >= 0.4) { emoji = '&#128522;'; title = 'Good Try!'; sfx('ding'); }
+  else { emoji = '&#128170;'; title = 'Keep Learning!'; sfx('click'); }
+  document.getElementById('qEmoji').innerHTML = emoji;
+  document.getElementById('qTitle').textContent = title;
+  document.getElementById('qDetail').textContent = 'You got ' + qScore + ' out of ' + qQuestions.length + ' correct!';
+}
+
+function resetQuiz() {
+  sfx('click');
+  document.getElementById('quizCats').style.display = 'flex';
+  document.getElementById('quizPlay').style.display = 'none';
+  document.getElementById('quizDone').style.display = 'none';
+}
+
+// ============================================================
+// JOKES & FACTS
+// ============================================================
+const JOKES = [
+  { q: "Why did the math book look sad?", a: "Because it had too many problems!" },
+  { q: "What do you call a sleeping dinosaur?", a: "A dino-snore!" },
+  { q: "Why did the cookie go to the hospital?", a: "Because it felt crummy!" },
+  { q: "Why can't you give Elsa a balloon?", a: "Because she'll let it go!" },
+  { q: "What did the ocean say to the beach?", a: "Nothing, it just waved!" },
+  { q: "Why did the banana go to the doctor?", a: "It wasn't peeling well!" },
+  { q: "What do you call a bear with no teeth?", a: "A gummy bear!" },
+  { q: "Why don't eggs tell jokes?", a: "They'd crack each other up!" },
+  { q: "What do you call a dog magician?", a: "A Labracadabrador!" },
+  { q: "Why was the broom late?", a: "It over-swept!" },
+  { q: "What do you call a cow on a trampoline?", a: "A milkshake!" },
+  { q: "Why don't skeletons fight each other?", a: "They don't have the guts!" },
+  { q: "What do you call cheese that isn't yours?", a: "Nacho cheese!" },
+  { q: "Why did the student eat his homework?", a: "The teacher said it was a piece of cake!" },
+  { q: "What do you call a fish without eyes?", a: "A fsh!" },
+  { q: "What is a computer's favorite snack?", a: "Microchips!" },
+  { q: "Why did the scarecrow win an award?", a: "He was outstanding in his field!" },
+  { q: "What do you call a lazy kangaroo?", a: "A pouch potato!" },
+  { q: "Why don't scientists trust atoms?", a: "Because they make up everything!" },
+];
+
+const FACTS = [
+  "Honey never spoils! 3000-year-old honey found in Egyptian tombs was still edible.",
+  "Octopuses have three hearts and blue blood!",
+  "A group of flamingos is called a 'flamboyance'!",
+  "Bananas are berries, but strawberries aren't!",
+  "Lightning is 5 times hotter than the surface of the Sun!",
+  "Dolphins sleep with one eye open!",
+  "Butterflies taste with their feet!",
+  "A year on Venus is shorter than a day on Venus!",
+  "Sea otters hold hands while sleeping so they don't drift apart!",
+  "A teaspoon of neutron star would weigh about 6 billion tons!",
+  "Cows have best friends and get stressed when separated!",
+  "Snails can sleep for up to three years!",
+  "Sharks have been around longer than trees!",
+  "A day on Mercury lasts 59 Earth days!",
+  "Wombat poop is cube-shaped!",
+  "A bolt of lightning contains enough energy to toast 100,000 slices of bread!",
+  "There are more stars in the universe than grains of sand on Earth!",
+];
+
+function tellJoke() {
+  sfx('pop');
+  const j = JOKES[Math.floor(Math.random() * JOKES.length)];
+  document.getElementById('jkQuestion').textContent = j.q;
+  document.getElementById('jkAnswer').textContent = '';
+  document.getElementById('factBox').style.display = 'none';
+  setTimeout(() => { document.getElementById('jkAnswer').textContent = j.a; sfx('ding'); }, 1500);
+}
+
+function tellFact() {
+  sfx('click');
+  const f = FACTS[Math.floor(Math.random() * FACTS.length)];
+  document.getElementById('factText').textContent = f;
+  document.getElementById('factBox').style.display = 'block';
+  document.getElementById('jkAnswer').textContent = '';
+}
+
+// ============================================================
+// WORD SCRAMBLE
+// ============================================================
+const WORDS = [
+  { word: 'ELEPHANT', hint: 'Largest land animal' },
+  { word: 'RAINBOW', hint: 'Colorful arc in the sky' },
+  { word: 'DOLPHIN', hint: 'Smart ocean mammal' },
+  { word: 'PLANET', hint: 'Orbits a star' },
+  { word: 'GARDEN', hint: 'Where flowers grow' },
+  { word: 'ROCKET', hint: 'Flies to space' },
+  { word: 'PUZZLE', hint: 'A brain teaser' },
+  { word: 'CASTLE', hint: 'A king lives here' },
+  { word: 'DRAGON', hint: 'Mythical fire breather' },
+  { word: 'SUNSET', hint: 'End of the day sky' },
+  { word: 'JUNGLE', hint: 'Dense tropical forest' },
+  { word: 'BUTTER', hint: 'Goes on toast' },
+  { word: 'ROBOT', hint: 'A machine that moves' },
+  { word: 'TREASURE', hint: 'Hidden valuable things' },
+  { word: 'VOLCANO', hint: 'Erupts with lava' },
+  { word: 'MONKEY', hint: 'Swings from trees' },
+  { word: 'UNICORN', hint: 'Mythical horned horse' },
+  { word: 'PENGUIN', hint: 'Tuxedo bird' },
+];
+
+let scWord, scScrambled, scScore_val = 0, scHintUsed;
+
+function scrambleWord(word) {
+  let arr = word.split('');
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [arr[i],arr[j]] = [arr[j],arr[i]]; }
+  return arr.join('');
+}
+
+function newScramble() {
+  sfx('whoosh');
+  const w = WORDS[Math.floor(Math.random() * WORDS.length)];
+  scWord = w.word;
+  scScrambled = scrambleWord(scWord);
+  while (scScrambled === scWord) scScrambled = scrambleWord(scWord);
+  scHintUsed = false;
+  document.getElementById('scrambleWord').textContent = scScrambled;
+  document.getElementById('scrambleHint').textContent = 'Hint: ' + w.hint;
+  document.getElementById('scrambleInput').value = '';
+  document.getElementById('scrambleResult').textContent = '';
+  document.getElementById('scrambleInput').focus();
+}
+
+function checkScramble() {
+  const ans = document.getElementById('scrambleInput').value.trim().toUpperCase();
+  if (ans === scWord) {
+    sfx('ding');
+    scScore_val += scHintUsed ? 5 : 10;
+    document.getElementById('scrambleScoreDisplay').textContent = 'Score: ' + scScore_val;
+    document.getElementById('scrambleResult').innerHTML = '<span style="color:var(--green)">Correct! +&#127942;</span>';
+    boom();
+    setTimeout(newScramble, 1500);
+  } else {
+    sfx('wrong');
+    document.getElementById('scrambleResult').innerHTML = '<span style="color:var(--red)">Try again!</span>';
+  }
+}
+
+function hintScramble() {
+  sfx('pop');
+  scHintUsed = true;
+  document.getElementById('scrambleHint').textContent = 'First letter: ' + scWord[0] + ' | ' + WORDS.find(w => w.word === scWord).hint;
+}
+
+newScramble();
+
+// Polyfill roundRect
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r) {
+    r = Math.min(r, w/2, h/2);
+    this.moveTo(x+r,y); this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r);
+    this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath();
+  };
+}
+</script>
+</body>
+</html>
